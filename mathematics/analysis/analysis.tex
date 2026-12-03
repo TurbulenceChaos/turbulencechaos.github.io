@@ -14,25 +14,45 @@
   \cite{TAO_2022_ANALYSIS_1, TAO_2022_ANALYSIS_2}.
 \end{definition}
 
+\begin{definition}[Lean]
+  \href{https://turbulencechaos.github.io/lean4-note/Lean4/Analysis/}{Lean}.
+\end{definition}
+
 \section{Natural Number}
-\begin{definition}[natural number]
-  A natural number is any element of the set
+\begin{definition}[existence of natural numbers]
+  There exists a number system $\mathbb{N}$ whose elements are natural numbers
   \begin{equation}
-    \mathbb{N} := {0, 1, 2, 3, \dots}
+    \mathbb{N} := \{0, 1, 2, 3, \dots\}
   \end{equation}
 \end{definition}
 
 \begin{axiom}[0]
+  \label{AXIOM:0}
   0 is a natural number.
 \end{axiom}
 
 \begin{axiom}[successor]
+  \label{AXIOM:SUCCESSOR}
   If $n$ is a natural number, then $n{++}$ is also a natural number.
 \end{axiom}
 
 \begin{definition}[notation]
   $1 := 0{++}$, $2 := 1{++}$, $3 := 2{++}$, $\dots$
 \end{definition}
+
+\begin{proposition}
+  3 is a natural number.
+\end{proposition}
+
+\begin{proof}
+  By Axiom \ref{AXIOM:0}, 0 is a natural number.
+
+  By Axiom \ref{AXIOM:SUCCESSOR}, $1 := 0{++}$ is a natural number.
+
+  By Axiom \ref{AXIOM:SUCCESSOR}, $2 := 1{++}$ is a natural number.
+
+  By Axiom \ref{AXIOM:SUCCESSOR}, $3 := 2{++}$ is a natural number.
+\end{proof}
 
 \begin{axiom}[$n{++} \neq 0$]
   0 is not the successor of any natural number $n$.
