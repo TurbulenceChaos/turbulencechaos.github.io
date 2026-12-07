@@ -2,3 +2,7 @@ body {
     max-width: 800px;
     margin: auto;
 }
+
+html {
+    font-size: 150%;
+}

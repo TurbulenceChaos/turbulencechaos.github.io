@@ -100,13 +100,31 @@
 
 \begin{axiom}[principle of mathematical induction]
   Let $P(n)$ be any property pertaining to a natural number $n$.
-  Suppose that $P(0)$ is true, and suppose that whenever $P(n)$ is true,
-  $P(n{++})$ is also true. Then $P(n)$ is true for every natural number $n$.
+  Suppose that
+  \begin{enumerate}
+    \item $P(0)$ is true.
+    \item Whenever $P(n)$ is true, $P(n{++})$ is also true.
+  \end{enumerate}
+  Then $P(n)$ is true for every natural number $n$.
 \end{axiom}
 
-\begin{lemma}[recursive definition of sequence]
-  $a_{0} = c$ and $a_{n{++} = f_{n}(a_{n})}$ for each natural number $n$.
-\end{lemma}
+\begin{proposition}[recursive definitions]
+  Suppose for each natural number $n$, $f_{n} : \mathbb{N} \to \mathbb{N}$.
+  Let $c$ be a natural number, then we can assign a unique natural number $a_{n}$
+  to each natural number $n$ such that
+  \begin{gather*}
+    a_{0} = c \\
+    a_{n{++}} = f_{n}(a_{n})
+  \end{gather*}
+\end{proposition}
+
+\begin{proof}
+  By Axiom \ref{AXIOM:SUCC_NE_ZERO}, $a_{0} := c$ is uniquely defined.
+
+  Suppose that $a_{n}$ is uniquely defined.
+
+  Then by Axiom \ref{AXIOM:SUCC_NE_SUCC}, $a_{n{++}} := f_{n}(a_{n})$ is uniquely defined.
+\end{proof}
 
 \subsection{Addition}
 \begin{definition}[addition]
