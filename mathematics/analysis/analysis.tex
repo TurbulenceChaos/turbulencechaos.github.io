@@ -128,34 +128,61 @@
 
 \subsection{Addition}
 \begin{definition}[addition]
-  Define $0+m:=m$. Suppose inductively that we have defined $n+m$.
-  Then $(n{++})+m:=(n+m){++}$.
+  \label{DEF:NAT_ADD}
+  Let $n, m$ be natural numbers and $a_{n} = n + m$.
+  \begin{gather}
+    a_{0} = 0 + m := m \\
+    a_{n{++}} = f_{n}(a_{n}) = (a_{n}){++}
+  \end{gather}
 \end{definition}
 
-$a_{n} = n+m$ and $f_{n}(a_{n}) = a_{n}{++}$
-
 \begin{lemma}
-  $n+0=n$
+  \label{LEM:NAT_ADD_ZERO}
+  For any natural number $n$, $n + 0 = n$.
 \end{lemma}
 
+\begin{proof}
+  When $n = 0$, by Definition \ref{DEF:NAT_ADD},
+  $n + 0 = 0 + 0 = 0$.
+
+  Suppose $n + 0 = n$.
+
+  Then $(n{++}) + 0 = (n + 0){++} = n{++}$.
+\end{proof}
+
 \begin{lemma}
-  $n+(m{++})=(n+m){++}$
+  For any natural numbers $n, m$, $n + (m{++}) = (n + m){++}$.
 \end{lemma}
+
+\begin{proof}
+  When $n = 0$, by Definition \ref{DEF:NAT_ADD},
+  $0 + (m{++}) = m{++} = (0 + m){++}$.
+
+  Suppose $n + (m{++}) = (n + m){++}$.
+
+  Then by Definition \ref{DEF:NAT_ADD},
+  $(n{++}) + (m{++}) = (n + (m{++})){++} = ((n + m){++}){++} = ((n{++}) + m){++}$.
+\end{proof}
 
 \begin{proposition}[addition is commutative]
+  For any natural numbers $n, m$,
   \begin{equation}
-    n+m = m+n
+    n + m = m + n
   \end{equation}
 \end{proposition}
 
 \begin{proposition}[addition is associative]
+  For any natural numbers $a, b, c$,
   \begin{equation}
-    (a+b)+c = a+(b+c)
+    (a + b) + c = a + (b + c)
   \end{equation}
 \end{proposition}
 
 \begin{proposition}[cancellation law]
-  If $a+b = a+c$, then $b=c$.
+  Let $a, b, c$ be natural numbers such that $a+b = a+c$, then
+  \begin{equation}
+    b = c
+  \end{equation}
 \end{proposition}
 
 \begin{definition}
