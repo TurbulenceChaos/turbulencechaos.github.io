@@ -117,11 +117,18 @@
 \end{proposition}
 
 \begin{proof}
-  By Axiom \ref{AXIOM:SUCC_NE_ZERO}, $a_{0} := c$ is uniquely defined.
+  Induct on $n$.
 
-  Suppose that $a_{n}$ is uniquely defined.
+  For base case $n = 0$,
+  prove $a_{0} = c$ is uniquely defined.
 
-  Then by Axiom \ref{AXIOM:SUCC_NE_SUCC}, $a_{n{++}} := f_{n}(a_{n})$ is uniquely defined.
+  By Axiom \ref{AXIOM:SUCC_NE_ZERO}, $a_{0}$ is uniquely defined.
+
+  Suppose inductively that $a_{n}$ is uniquely defined.
+
+  Prove $a_{n{++}} = f_{n}(a_{n})$ is uniquely defined.
+
+  By Axiom \ref{AXIOM:SUCC_NE_SUCC}, $a_{n{++}}$ is uniquely defined.
 \end{proof}
 
 \subsection{Addition}
@@ -136,14 +143,20 @@
 
 \begin{lemma}
   \label{LEM:NAT_ADD_ZERO}
-  For any natural number $n$, $n + 0 = n$.
+  For any natural number $n$,
+  \begin{equation}
+    n + 0 = n
+  \end{equation}
 \end{lemma}
 
 \begin{proof}
-  For base case $n = 0$:
+  Induct on $n$.
+
+  For base case $n = 0$,
+  prove $0 + 0 = 0$.
 
   By Definition \ref{DEF:NAT_ADD},
-  $n + 0 = 0 + 0 = 0$.
+  $0 + 0 = 0$.
 
   Suppose inductively that $n + 0 = n$.
 
@@ -161,11 +174,19 @@
 
 \begin{lemma}
   \label{LEM:NAT_ADD_SUCC}
-  For any natural numbers $n, m$, $n + (m{++}) = (n + m){++}$.
+  For any natural numbers $n, m$,
+  \begin{equation}
+    n + (m{++}) = (n + m){++}
+  \end{equation}
 \end{lemma}
 
 \begin{proof}
-  For base case $n = 0$:
+  Induct on $n$.
+
+  For base case $n = 0$,
+  prove $0 + (m{++}) = (0 + m){++}$.
+
+  For left-hand side:
 
   By Definition \ref{DEF:NAT_ADD},
   $0 + (m{++}) = m{++} = (0 + m){++}$.
@@ -190,6 +211,7 @@
 \end{proof}
 
 \begin{proposition}
+  For any natural number $n$,
   \begin{equation}
     n{++} = n + 1
   \end{equation}
@@ -214,12 +236,83 @@
   \end{equation}
 \end{proposition}
 
+\begin{proof}
+  Induct on $n$.
+
+  For base case $n = 0$, prove $0 + m = m + 0$.
+
+  For left-hand side:
+
+  By Definition \ref{DEF:NAT_ADD},
+  $0 + m = m$.
+
+  For right-hand side:
+
+  By Lemma \ref{LEM:NAT_ADD_ZERO},
+  $m + 0 = m$.
+
+  Thus $0 + m = m + 0$.
+
+  Suppose inductively that $n + m = m + n$.
+
+  Prove $(n{++}) + m = m + (n{++})$.
+
+  For left-hand side:
+
+  By Definition \ref{DEF:NAT_ADD},
+  $(n{++}) + m = (n + m){++}$.
+
+  FOr right-hand side:
+
+  By Lemma \ref{LEM:NAT_ADD_SUCC},
+  $m + (n{++}) = (m + n){++}$.
+
+  By induction hypothesis, $(n + m){++} = (m + n){++}$.
+
+  Thus $(n{++}) + m = m + (n{++})$.
+\end{proof}
+
 \begin{proposition}[addition is associative]
   For any natural numbers $a, b, c$,
   \begin{equation}
     (a + b) + c = a + (b + c)
   \end{equation}
 \end{proposition}
+
+\begin{proof}
+  Induct on $a$.
+
+  For base case $a = 0$, prove $(0 + b) + c = 0 + (b + c)$.
+
+  For left-hand side:
+
+  By Definition \ref{DEF:NAT_ADD}, $(0 + b) + c = b + c$.
+
+  For right-hand-side:
+
+  By Definition \ref{DEF:NAT_ADD}, $0 + (b + c) = b + c$.
+
+  Thus $(0 + b) + c = 0 + (b + c)$.
+
+  Suppose inductively that $(n + b) + c = n + (b + c)$.
+
+  Prove $((n{++}) + b) + c = (n{++}) + (b + c)$.
+
+  For left-hand side:
+
+  By Definition \ref{DEF:NAT_ADD},
+  $((n{++}) + b) + c = ((n + b){++}) + c = ((n + b) + c){++}$.
+
+  For right-hand side:
+
+  By Definition \ref{DEF:NAT_ADD},
+  $(n{++}) + (b + c) = (n + (b + c)){++}$.
+
+  By induction hypothesis,
+  $((n + b) + c){++} = (n + (b + c)){++}$.
+
+  Thus $((n{++}) + b) + c = (n{++}) + (b + c)$.
+\end{proof}
 
 \begin{proposition}[cancellation law]
   Let $a, b, c$ be natural numbers such that $a+b = a+c$, then
