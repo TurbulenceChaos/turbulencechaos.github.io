@@ -321,23 +321,95 @@
   \end{equation}
 \end{proposition}
 
-\begin{definition}
+\begin{proof}
+  Induct on $a$.
+
+  For base case $a = 0$, prove $0 + b = 0 + c \Rightarrow b = c$.
+
+  By Definition \ref{DEF:NAT_ADD},
+  $b + 0 = b$ and $0 + c = c$.
+
+  Thus $b = c$.
+
+  Suppose inductively that $n + b = n + c \Rightarrow b = c$.
+
+  Prove $(n{++}) + b = (n{++}) + c \Rightarrow b = c$.
+
+  For left-hand side:
+
+  By Definition \ref{DEF:NAT_ADD},
+  $(n{++}) + b = (n + b){++}$.
+
+  For right-hand side:
+
+  By Definition \ref{DEF:NAT_ADD},
+  $(n{++}) + c = (n + c){++}$.
+
+  Thus $(n + b){++} = (n + c){++}$.
+
+  By Axiom \ref{AXIOM:SUCC_NE_SUCC},
+  $n + b = n + c$.
+
+  By induction hypothesis,
+  $b = c$.
+\end{proof}
+
+\begin{definition}[positive Nat]
+  \label{DEF:NAT_IS_POS}
   A natural number $n$ is positive if and only if $n \neq 0$.
 \end{definition}
 
 \begin{lemma}
+  \label{LEM:NAT_ADD_POS_LEFT}
   If $a$ is a positive natural number and $b$ is a natural number,
-  then $a+b$ is positive.
+  then $a + b$ is positive.
 \end{lemma}
 
+\begin{proof}
+  Induct on $b$.
+
+  For base case $b = 0$, prove $a + 0$ is positive.
+
+  By Lemma \ref{LEM:NAT_ADD_ZERO}, $a + 0 = a$ is positive.
+
+  Suppose inductively that $a + b$ is positive.
+
+  Prove $a + (b{++})$ is positive.
+
+  By Lemma \ref{LEM:NAT_ADD_SUCC},
+  $a + (b{++}) = (a + b){++}$.
+
+  By Axiom \ref{AXIOM:SUCC_NE_ZERO}, $(a + b){++} \neq 0$.
+
+  Thus $a + (b{++})$ is positive.
+\end{proof}
+
 \begin{lemma}
-  If $a+b = 0$, then $a=0$ and $b=0$.
+  \label{LEM:NAT_ADD_EQ_ZERO}
+  If $a, b$ are natural numbers such that $a + b = 0$,
+  then $a = 0$ and $b = 0$.
 \end{lemma}
+
+\begin{proof}
+  Suppose for sake of contradiction that
+  either $a$ or $b$ is positive.
+
+  By Lemma \ref{LEM:NAT_ADD_POS_LEFT},
+  $a + b$ is positive.
+
+  Contraction.
+
+  Thus $a, b = 0$.
+\end{proof}
 
 \begin{lemma}
   If $a$ is a positive number, then there exists exactly one natural number $b$
   such that $b{++} = a$.
 \end{lemma}
+
+\begin{proof}
+
+\end{proof}
 
 \begin{definition}[order]~
   \begin{itemize}
