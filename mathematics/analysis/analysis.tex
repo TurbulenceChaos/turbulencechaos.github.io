@@ -19,26 +19,29 @@
 \end{definition}
 
 \section{Natural Number}
-\begin{definition}[existence of natural numbers]
+\begin{definition}[existence of Nat]
+  \label{DEF:NAT}
   There exists a number system $\mathbb{N}$ whose elements are natural numbers
   \begin{equation}
     \mathbb{N} := \{0, 1, 2, 3, \dots\}
   \end{equation}
 \end{definition}
 
-\begin{axiom}[0]
-  \label{AXIOM:ZERO}
+\begin{axiom}[Nat.zero]
+  \label{AXIOM:NAT_ZERO}
   0 is a natural number.
 \end{axiom}
 
-\begin{axiom}[successor of Nat is Nat]
-  \label{AXIOM:SUCC_IS_NAT}
+\begin{axiom}[Nat.succ]
+  \label{AXIOM:NAT_SUCC_IS_NAT}
   If $n$ is a natural number, then $n{++}$ is also a natural number.
 \end{axiom}
 
-\begin{definition}[notation of nat]
-  \label{DEF:NAT}
-  $1 := 0{++}$, $2 := 1{++}$, $3 := 2{++}$, $\dots$
+\begin{definition}[numerals of Nat]
+  \label{DEF:NAT_NUMERALS}
+  \begin{gather}
+    1 := 0{++} \\ 2 := 1{++} \\ 3 := 2{++} \\ \dots
+  \end{gather}
 \end{definition}
 
 \begin{proposition}
@@ -47,17 +50,17 @@
 \end{proposition}
 
 \begin{proof}
-  By Axiom \ref{AXIOM:ZERO}, 0 is a natural number.
+  By Axiom \ref{AXIOM:NAT_ZERO}, 0 is a natural number.
 
-  By Axiom \ref{AXIOM:SUCC_IS_NAT}, $1 = 0{++}$ is a natural number.
+  By Axiom \ref{AXIOM:NAT_SUCC_IS_NAT}, $1 = 0{++}$ is a natural number.
 
-  By Axiom \ref{AXIOM:SUCC_IS_NAT}, $2 = 1{++}$ is a natural number.
+  By Axiom \ref{AXIOM:NAT_SUCC_IS_NAT}, $2 = 1{++}$ is a natural number.
 
-  By Axiom \ref{AXIOM:SUCC_IS_NAT}, $3 = 2{++}$ is a natural number.
+  By Axiom \ref{AXIOM:NAT_SUCC_IS_NAT}, $3 = 2{++}$ is a natural number.
 \end{proof}
 
-\begin{axiom}[$n{++} \neq 0$]
-  \label{AXIOM:SUCC_NE_ZERO}
+\begin{axiom}[Nat.succ\_ne\_zero]
+  \label{AXIOM:NAT_SUCC_NE_ZERO}
   0 is not the successor of any natural number $n$.
 \end{axiom}
 
@@ -67,14 +70,14 @@
 \end{proposition}
 
 \begin{proof}
-  By Definition \ref{DEF:NAT}, $4 = 3{++}$.
+  By Definition \ref{DEF:NAT_NUMERALS}, $4 = 3{++}$.
 
   By Proposition \ref{PROP:THREE_IS_NAT}, 3 is a natural number.
 
-  By Axiom \ref{AXIOM:SUCC_NE_ZERO}, $4 = 3{++} \neq 0$.
+  By Axiom \ref{AXIOM:NAT_SUCC_NE_ZERO}, $4 = 3{++} \neq 0$.
 \end{proof}
 
-\begin{axiom}[Nat succ ne succ]
+\begin{axiom}[Nat.succ\_ne\_succ]
   \label{AXIOM:SUCC_NE_SUCC}
   Different natural numbers must have different successors.
 
@@ -91,11 +94,11 @@
 
   By Axiom \ref{AXIOM:SUCC_NE_SUCC}, $4{++} \neq 0{++}$.
 
-  By Definition \ref{DEF:NAT}, $5 \neq 1$.
+  By Definition \ref{DEF:NAT_NUMERALS}, $5 \neq 1$.
 
   By Axiom \ref{AXIOM:SUCC_NE_SUCC}, $5{++} \neq 1{++}$.
 
-  By Definition \ref{DEF:NAT}, $6 \neq 2$.
+  By Definition \ref{DEF:NAT_NUMERALS}, $6 \neq 2$.
 \end{proof}
 
 \begin{axiom}[principle of mathematical induction]
@@ -122,7 +125,7 @@
   For base case $n = 0$,
   prove $a_{0} = c$ is uniquely defined.
 
-  By Axiom \ref{AXIOM:SUCC_NE_ZERO}, $a_{0}$ is uniquely defined.
+  By Axiom \ref{AXIOM:NAT_SUCC_NE_ZERO}, $a_{0}$ is uniquely defined.
 
   Suppose inductively that $a_{n}$ is uniquely defined.
 
@@ -134,14 +137,15 @@
 \subsection{Addition}
 \begin{definition}[addition]
   \label{DEF:NAT_ADD}
-  Let $n, m$ be natural numbers and $a_{n} = n + m$.
+  Let $n, m$ be natural numbers,
+  $a_{n} = n + m$ and $f_{n}(a_{n}) = (a_{n}){++}$.
   \begin{gather}
-    a_{0} = 0 + m := m \\
-    a_{n{++}} = f_{n}(a_{n}) = (a_{n}){++}
+    0 + m := m \\
+    (n{++}) + m := (n + m){++}
   \end{gather}
 \end{definition}
 
-\begin{lemma}
+\begin{lemma}[Nat.add\_zero]
   \label{LEM:NAT_ADD_ZERO}
   For any natural number $n$,
   \begin{equation}
@@ -172,7 +176,7 @@
   Thus $(n{++}) + 0 = n{++}$.
 \end{proof}
 
-\begin{lemma}
+\begin{lemma}[Nat.add\_succ]
   \label{LEM:NAT_ADD_SUCC}
   For any natural numbers $n, m$,
   \begin{equation}
@@ -210,7 +214,8 @@
   Thus $(n{++}) + (m{++}) = ((n{++}) + m){++}$.
 \end{proof}
 
-\begin{proposition}
+\begin{proposition}[Nat.succ\_eq\_add\_one]
+  \label{PROP:NAT_SUCC_EQ_ADD_ONE}
   For any natural number $n$,
   \begin{equation}
     n{++} = n + 1
@@ -220,7 +225,7 @@
 \begin{proof}
   For right-hand side:
 
-  By Definition \ref{DEF:NAT}, $n + 1 = n + (0{++})$.
+  By Definition \ref{DEF:NAT_NUMERALS}, $n + 1 = n + (0{++})$.
 
   By Lemma \ref{LEM:NAT_ADD_SUCC}, $n + (0{++}) = (n + 0){++}$.
 
@@ -229,7 +234,8 @@
   Thus $n{++} = n + 1$.
 \end{proof}
 
-\begin{proposition}[addition is commutative]
+\begin{proposition}[Nat.add\_comm]
+  \label{PROP:NAT_ADD_COMM}
   For any natural numbers $n, m$,
   \begin{equation}
     n + m = m + n
@@ -272,7 +278,8 @@
   Thus $(n{++}) + m = m + (n{++})$.
 \end{proof}
 
-\begin{proposition}[addition is associative]
+\begin{proposition}[Nat.add\_assoc]
+  \label{PROP:NAT_ASSOC}
   For any natural numbers $a, b, c$,
   \begin{equation}
     (a + b) + c = a + (b + c)
@@ -314,8 +321,9 @@
   Thus $((n{++}) + b) + c = (n{++}) + (b + c)$.
 \end{proof}
 
-\begin{proposition}[cancellation law]
-  Let $a, b, c$ be natural numbers such that $a+b = a+c$, then
+\begin{proposition}[Nat.add\_left\_cancel]
+  \label{PROP:NAT_ADD_LEFT_CANCEL}
+  Let $a, b, c$ be natural numbers such that $a + b = a + c$, then
   \begin{equation}
     b = c
   \end{equation}
@@ -354,16 +362,16 @@
   $b = c$.
 \end{proof}
 
-\begin{definition}[positive Nat]
+\begin{definition}[Nat.isPos]
   \label{DEF:NAT_IS_POS}
   A natural number $n$ is positive if and only if $n \neq 0$.
 \end{definition}
 
-\begin{lemma}
+\begin{proposition}[Nat.add\_pos\_left]
   \label{LEM:NAT_ADD_POS_LEFT}
   If $a$ is a positive natural number and $b$ is a natural number,
   then $a + b$ is positive.
-\end{lemma}
+\end{proposition}
 
 \begin{proof}
   Induct on $b$.
@@ -379,16 +387,16 @@
   By Lemma \ref{LEM:NAT_ADD_SUCC},
   $a + (b{++}) = (a + b){++}$.
 
-  By Axiom \ref{AXIOM:SUCC_NE_ZERO}, $(a + b){++} \neq 0$.
+  By Axiom \ref{AXIOM:NAT_SUCC_NE_ZERO}, $(a + b){++} \neq 0$.
 
   Thus $a + (b{++})$ is positive.
 \end{proof}
 
-\begin{lemma}
+\begin{proposition}[Nat.add\_eq\_zero]
   \label{LEM:NAT_ADD_EQ_ZERO}
   If $a, b$ are natural numbers such that $a + b = 0$,
   then $a = 0$ and $b = 0$.
-\end{lemma}
+\end{proposition}
 
 \begin{proof}
   Suppose for sake of contradiction that
@@ -402,13 +410,32 @@
   Thus $a, b = 0$.
 \end{proof}
 
-\begin{lemma}
+\begin{lemma}[Nat.uniq\_succ\_eq]
+  \label{LEM:NAT_UNIQ_SUCC_EQ}
   If $a$ is a positive number, then there exists exactly one natural number $b$
   such that $b{++} = a$.
 \end{lemma}
 
 \begin{proof}
+  Existence:
 
+  Induct on $a$.
+
+  For base case $a = 1$, prove there exists a natural number $b{++} = 1$.
+
+  By Definition \ref{DEF:NAT_NUMERALS}, $0{++} = 1$.
+
+  Suppose inductively that there exists a natural number $b{++} = a$.
+
+  Prove there exists a natural number $b'{++} = a{++}$.
+
+  By reflexivity, $a{++} = a{++}$.
+
+  Uniqueness:
+
+  Suppose there exists $b{++} = a$ and $b'{++} = a$.
+
+  By Axiom \ref{AXIOM:SUCC_NE_SUCC}, $b = b'$.
 \end{proof}
 
 \begin{definition}[order]~
