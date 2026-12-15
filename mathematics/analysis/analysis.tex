@@ -368,7 +368,7 @@
 \end{definition}
 
 \begin{proposition}[Nat.add\_pos\_left]
-  \label{LEM:NAT_ADD_POS_LEFT}
+  \label{PROP:NAT_ADD_POS_LEFT}
   If $a$ is a positive natural number and $b$ is a natural number,
   then $a + b$ is positive.
 \end{proposition}
@@ -393,7 +393,7 @@
 \end{proof}
 
 \begin{proposition}[Nat.add\_eq\_zero]
-  \label{LEM:NAT_ADD_EQ_ZERO}
+  \label{PROP:NAT_ADD_EQ_ZERO}
   If $a, b$ are natural numbers such that $a + b = 0$,
   then $a = 0$ and $b = 0$.
 \end{proposition}
@@ -402,7 +402,7 @@
   Suppose for sake of contradiction that
   either $a$ or $b$ is positive.
 
-  By Lemma \ref{LEM:NAT_ADD_POS_LEFT},
+  By Lemma \ref{PROP:NAT_ADD_POS_LEFT},
   $a + b$ is positive.
 
   Contraction.
@@ -429,7 +429,7 @@
 
   Prove there exists a natural number $b'{++} = a{++}$.
 
-  By reflexivity, $a{++} = a{++}$.
+  Let $b' = a$, then $a{++} = a{++}$.
 
   Uniqueness:
 
@@ -449,16 +449,102 @@
 
 \begin{proposition}[properties of order]~
   \begin{itemize}
-    \item reflexive: $a \geq a$
-    \item transitive: If $a \geq b$ and $b \geq c$, then $a \geq c$
-    \item antisymmetric: If $a \geq b$ and $b \geq a$, then $a=b$
-    \item addition preserve order: $a \geq b$ if and only if $a+c \geq b+c$
-    \item $a<b$ if and only if $a{++} \leq b$
-    \item $a<b$ if and only if $b=a+d$ for some positive number $d$
+    \item \verb|Nat.succ_gt_self|:
+          $a \geq a$.
+          \begin{proof}
+            Since $a = a + 0$, then $a \geq a$.
+          \end{proof}
+    \item \verb|Nat.ge_trans|:
+          If $a \geq b$ and $b \geq c$, then $a \geq c$
+          \begin{proof}
+            Since $a = b + b'$, $b = c + c'$,
+            then $a = c + c' + b'$.
+            Thus $a \geq c$.
+          \end{proof}
+    \item \verb|Nat.ge_antisymm|:
+          If $a \geq b$ and $b \geq a$, then $a=b$.
+          \begin{proof}
+            Since $a = b + b'$, $b = a + a'$,
+            then $a = a + a' + b'$.
+
+            By Lemma \ref{LEM:NAT_ADD_ZERO}, $a = a + 0$.
+
+            By Proposition \ref{PROP:NAT_ADD_LEFT_CANCEL},
+            $0 = a' + b'$.
+
+            By Proposition \ref{PROP:NAT_ADD_EQ_ZERO},
+            $a' = 0, b' = 0$.
+
+            By Lemma \ref{LEM:NAT_ADD_ZERO}, $a = b$.
+          \end{proof}
+    \item \verb|Nat.add_ge_add_right|:
+          $a \geq b$ if and only if $a + c \geq b + c$.
+          \begin{proof}
+            Prove $a \geq b \to a + c \geq b + c$.
+
+            Since $a = b + b'$,
+            then $a + c = b + c + b'$.
+            Thus $a + c \geq b + c$.
+
+            Prove $a + c \geq b + c \to a \geq b$.
+
+            Since $a + c = b + c + b'$,
+            by Proposition \ref{PROP:NAT_ADD_LEFT_CANCEL},
+            $a = b + b'$.
+            Thus $a \geq b$.
+          \end{proof}
+    \item \verb|Nat.lt_iff_succ_le|:
+          $a < b$ if and only if $a{++} \leq b$.
+          \begin{proof}
+            Prove $a < b \to a{++} \leq b$.
+
+            Since $b = a + a'$ and $b \neq a$,
+            then $a' \neq 0$.
+
+            By Proposition \ref{LEM:NAT_UNIQ_SUCC_EQ},
+            there exists a natural number $c$ such that $c{++} = a'$.
+
+            Then $b = a + (c{++})$.
+
+            By Lemma \ref{LEM:NAT_ADD_SUCC},
+            $b = (a + c){++}$.
+
+            By Definition \ref{DEF:NAT_ADD},
+            $b = (a{++}) + c$.
+
+            Thus $a{++} \leq b$.
+
+            Prove $a{++} \leq b \to a < b$.
+
+            Since $b = (a{++}) + a'$,
+            then by Definition \ref{DEF:NAT_ADD},
+            $b = (a + a'){++}$.
+
+            By Lemma \ref{LEM:NAT_ADD_SUCC},
+            $b = a + (a'{++})$.
+
+            By Axiom \ref{AXIOM:NAT_SUCC_NE_ZERO},
+            $a'{++} \neq 0$.
+            Thus $b \neq a$.
+
+            Thus $a < b$.
+          \end{proof}
+    \item \verb|Nat.lt_iff_add_pos|:
+          $a < b$ if and only if $b = a + d$ for some positive number $d$.
+          \begin{proof}
+            Since $b = a + a'$ and $a \neq b$.
+
+            Suppose for contradiction that $a' = 0$.
+
+            Then $b = a$.
+            Contradiction.
+
+            Thus $a' \neq 0$.
+          \end{proof}
   \end{itemize}
 \end{proposition}
 
-\begin{proposition}[trichotomy of order]
+\begin{proposition}[Nat.trichotomous]
   Exactly one of following statement is true:
   $a<b$, $a=b$, or $a>b$.
 \end{proposition}
