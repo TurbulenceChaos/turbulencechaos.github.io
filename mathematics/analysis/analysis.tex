@@ -442,8 +442,8 @@
   \label{DEF:NAT_LE_IFF}
   Let $n, m$ be natural numbers.
   \begin{itemize}
-    \item $n \geq m$ or $m \leq n$ if and only if $n=m+a$ for some natural number $a$.
-    \item $n>m$ or $m<n$ if and only if $n \geq m$ and $n \neq m$.
+    \item $n \geq m$ or $m \leq n$ if and only if $n = m + a$ for some natural number $a$.
+    \item $n > m$ or $m < n$ if and only if $n \geq m$ and $n \neq m$.
   \end{itemize}
 \end{definition}
 
@@ -461,7 +461,8 @@
             then $a = c + c' + b'$.
             Thus $a \geq c$.
           \end{proof}
-    \item \verb|Nat.ge_antisymm|:
+    \item \label{PROP:NAT_GE_ANTISYMM}
+          \verb|Nat.ge_antisymm|:
           If $a \geq b$ and $b \geq a$, then $a=b$.
           \begin{proof}
             Since $a = b + b'$, $b = a + a'$,
@@ -477,7 +478,8 @@
 
             By Lemma \ref{LEM:NAT_ADD_ZERO}, $a = b$.
           \end{proof}
-    \item \verb|Nat.add_ge_add_right|:
+    \item \label{PROP:NAT_ADD_GE_ADD_RIGHT}
+          \verb|Nat.add_ge_add_right|:
           $a \geq b$ if and only if $a + c \geq b + c$.
           \begin{proof}
             Prove $a \geq b \to a + c \geq b + c$.
@@ -529,25 +531,102 @@
 
             Thus $a < b$.
           \end{proof}
-    \item \verb|Nat.lt_iff_add_pos|:
+    \item \label{PROP:NAT_LT_IFF_ADD_POS}
+          \verb|Nat.lt_iff_add_pos|:
           $a < b$ if and only if $b = a + d$ for some positive number $d$.
           \begin{proof}
-            Since $b = a + a'$ and $a \neq b$.
+            Prove $a < b \to b = a + d$.
+
+            Since $a < b$, then $b = a + a'$ and $a \neq b$.
 
             Suppose for contradiction that $a' = 0$.
 
             Then $b = a$.
+
             Contradiction.
 
             Thus $a' \neq 0$.
+
+            Prove $b = a + d \to a < b$.
+
+            Since $b = a + d$,
+            then by Definition \ref{DEF:NAT_LE_IFF},
+            $a \leq b$.
+
+            Since $d \neq 0$, then $a \neq b$.
+
+            By Definition \ref{DEF:NAT_LE_IFF},
+            $a < b$.
           \end{proof}
   \end{itemize}
 \end{proposition}
 
 \begin{proposition}[Nat.trichotomous]
+  Let $a, b$ be natural numbers.
   Exactly one of following statement is true:
-  $a<b$, $a=b$, or $a>b$.
+  $a < b, a = b, a > b$.
 \end{proposition}
+
+\begin{proof}
+  Prove no more than one of the statements
+  $a < b, a = b, a > b$
+  is true.
+
+  If $a < b$, then by Definition \ref{DEF:NAT_LE_IFF} $a \neq b$.
+
+  If $a > b$, then by Definition \ref{DEF:NAT_LE_IFF} $a \neq b$.
+
+  If $a < b$ and $a > b$,
+  then by Proposition \ref{PROP:NAT_GE_ANTISYMM}
+  $a = b$.
+  Contradiction.
+
+  Thus no more than one of the statements is true.
+
+  Prove at least one of the statements is true.
+
+  Induct on $a$.
+
+  For base case $a = 0$, prove at least one of the statements
+  $0 < b, 0 = b, 0 > b$
+  is true.
+
+  Since $b = 0 + b$, thus by Definition \ref{DEF:NAT_LE_IFF}
+  $0 \leq b$.
+
+  Suppose inductively that at least one of the statements
+  $a < b, a = b, a > b$
+  is true.
+
+  Prove at least one of the statements
+  $a{++} < b, a{++} = b, a{++} > b$
+  is true.
+
+  By induction hypothesis,
+  if $a < b$,
+  then by Proposition \ref{PROP:NAT_ADD_GE_ADD_RIGHT},
+  $a{++} \leq b$.
+
+  By induction hypothesis,
+  if $a = b$,
+  then by Proposition \ref{PROP:NAT_SUCC_EQ_ADD_ONE},
+  $a{++} = b + 1$.
+
+  By Proposition \ref{PROP:NAT_LT_IFF_ADD_POS},
+  $b < a{++}$.
+
+  By induction hypothesis,
+  if $a > b$,
+  then by Proposition \ref{PROP:NAT_LT_IFF_ADD_POS},
+  $a = b + d$.
+
+  Then $a{++} = b + d{++}$.
+
+  By Proposition \ref{PROP:NAT_LT_IFF_ADD_POS},
+  $a{++} > b$.
+
+  This closes the induction.
+\end{proof}
 
 \begin{proposition}[strong principle of induction]
   Let $m_{0}$ be a natural number.
