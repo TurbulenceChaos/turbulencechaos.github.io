@@ -1,0 +1,64 @@
+\subsection{Multiplication}
+\begin{definition}[multiplication]
+    Define $0 \times m := 0$.
+    Suppose inductively that we have defined $n \times m$.
+    Then $(n{++}) \times m := (n \times m) + m$.
+\end{definition}
+
+\begin{lemma}
+    $n \times 0 = 0 \times n$
+\end{lemma}
+
+\begin{lemma}
+    $n \times (m{++}) = (n \times m) + n$
+\end{lemma}
+
+\begin{proposition}[multiplication is commutative]
+    \begin{equation}
+        n \times m = m \times n
+    \end{equation}
+\end{proposition}
+
+\begin{lemma}[zero divisor]
+    $n \times m = 0$ if and only if at least one of $n$ and $m$ is equal to 0.
+    If $n$ and $m$ are both positive, then $nm$ is also positive.
+\end{lemma}
+
+\begin{proposition}[distributive law]
+    \begin{equation}
+        a(b+c)=(b+c)a=bc+ca
+    \end{equation}
+\end{proposition}
+
+\begin{proposition}[multiplication is associative]
+    \begin{equation}
+        (ab)c=a(bc)
+    \end{equation}
+\end{proposition}
+
+\begin{lemma}[multiplication preserve order]
+    If $a<b$ and $c$ is positive, then $ac<nc$.
+\end{lemma}
+
+\begin{proposition}[cancellation law]
+    If $ac=bc$ and $c$ is positive, then $a=b$.
+\end{proposition}
+
+\begin{proposition}[Euclid's division lemma]
+    Let $n$ be a natural number and $q$ be a positive natural number.
+    Then there exist natural numbers $m$ and $r$, such that $0 \leq r < q$ and $n=mq+r$.
+\end{proposition}
+
+\begin{proof}
+    $0 = 0 \times q + 0$ and $0 \leq r < q$.
+    Suppose that $n=mq+r$ and $0 \leq r < q$.
+    Then $n{++}=mq+(r{++})$ and $0 \leq r{++} \leq q$.
+    If $r{++}=q$, $n{++}=mq+q=(m+1)q+0$.
+    If $r{++}<q$, $n{++}=mq+r{++}$.
+\end{proof}
+
+\begin{definition}[Exponentiation]
+    Define $m^{0}:=1$, in particular $0^{0}:=1$.
+    Suppose recursively that $m^{n}$ has been defined for some natural number $n$,
+    then define $m^{n{++}}:=m^{n} \times m$.
+\end{definition}

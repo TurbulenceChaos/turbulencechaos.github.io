@@ -1,0 +1,115 @@
+\subsection{Peano Axioms}
+\begin{definition}[existence of Nat]
+    \label{DEF:NAT}
+    There exists a number system $\mathbb{N}$ whose elements are natural numbers
+    \begin{equation}
+        \mathbb{N} := \{0, 1, 2, 3, \dots\}
+    \end{equation}
+\end{definition}
+
+\begin{axiom}[Nat.zero]
+    \label{AXIOM:NAT_ZERO}
+    0 is a natural number.
+\end{axiom}
+
+\begin{axiom}[Nat.succ]
+    \label{AXIOM:NAT_SUCC_IS_NAT}
+    If $n$ is a natural number, then $n{++}$ is also a natural number.
+\end{axiom}
+
+\begin{definition}[Nat.num]
+    \label{DEF:NAT_NUMERALS}
+    \begin{gather}
+        1 := 0{++} \\ 2 := 1{++} \\ 3 := 2{++} \\ \dots
+    \end{gather}
+\end{definition}
+
+\begin{proposition}
+    \label{PROP:THREE_IS_NAT}
+    3 is a natural number.
+\end{proposition}
+
+\begin{proof}
+    By Axiom \ref{AXIOM:NAT_ZERO}, 0 is a natural number.
+
+    By Axiom \ref{AXIOM:NAT_SUCC_IS_NAT}, $1 = 0{++}$ is a natural number.
+
+    By Axiom \ref{AXIOM:NAT_SUCC_IS_NAT}, $2 = 1{++}$ is a natural number.
+
+    By Axiom \ref{AXIOM:NAT_SUCC_IS_NAT}, $3 = 2{++}$ is a natural number.
+\end{proof}
+
+\begin{axiom}[Nat.succ\_ne\_zero]
+    \label{AXIOM:NAT_SUCC_NE_ZERO}
+    0 is not the successor of any natural number $n$.
+\end{axiom}
+
+\begin{proposition}
+    \label{PROP:FOUR_NE_ZERO}
+    $4 \neq 0$
+\end{proposition}
+
+\begin{proof}
+    By Definition \ref{DEF:NAT_NUMERALS}, $4 = 3{++}$.
+
+    By Proposition \ref{PROP:THREE_IS_NAT}, 3 is a natural number.
+
+    By Axiom \ref{AXIOM:NAT_SUCC_NE_ZERO}, $4 = 3{++} \neq 0$.
+\end{proof}
+
+\begin{axiom}[Nat.succ\_ne\_succ]
+    \label{AXIOM:SUCC_NE_SUCC}
+    Different natural numbers must have different successors.
+
+    If $n \neq m$, then $n{++} \neq m{++}$.
+    Equivalently, if $n{++} = m{++}$, then $n = m$.
+\end{axiom}
+
+\begin{proposition}
+    $6 \neq 2$
+\end{proposition}
+
+\begin{proof}
+    By Proposition \ref{PROP:FOUR_NE_ZERO}, $4 \neq 0$.
+
+    By Axiom \ref{AXIOM:SUCC_NE_SUCC}, $4{++} \neq 0{++}$.
+
+    By Definition \ref{DEF:NAT_NUMERALS}, $5 \neq 1$.
+
+    By Axiom \ref{AXIOM:SUCC_NE_SUCC}, $5{++} \neq 1{++}$.
+
+    By Definition \ref{DEF:NAT_NUMERALS}, $6 \neq 2$.
+\end{proof}
+
+\begin{axiom}[principle of mathematical induction]
+    Let $P(n)$ be any property pertaining to a natural number $n$.
+    Suppose that
+    $P(0)$ is true and
+    whenever $P(n)$ is true, $P(n{++})$ is also true.
+    Then $P(n)$ is true for every natural number $n$.
+\end{axiom}
+
+\begin{proposition}[recursive definitions]
+    Suppose for each natural number $n$, $f_{n} : \mathbb{N} \to \mathbb{N}$.
+    Let $c$ be a natural number, then we can assign a unique natural number $a_{n}$
+    to each natural number $n$ such that
+    \begin{gather*}
+        a_{0} = c \\
+        a_{n{++}} = f_{n}(a_{n})
+    \end{gather*}
+\end{proposition}
+
+\begin{proof}
+    Induct on $n$.
+
+    For base case $n = 0$,
+    prove $a_{0} = c$ is uniquely defined.
+
+    By Axiom \ref{AXIOM:NAT_SUCC_NE_ZERO}, $a_{0}$ is uniquely defined.
+
+    Suppose inductively that $a_{n}$ is uniquely defined.
+
+    Prove $a_{n{++}} = f_{n}(a_{n})$ is uniquely defined.
+
+    By Axiom \ref{AXIOM:SUCC_NE_SUCC}, $a_{n{++}}$ is uniquely defined.
+\end{proof}

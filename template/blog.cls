@@ -6,6 +6,7 @@
 \author{PENG}
 \date{\today}
 
+\RequirePackage{import}   % \import{/path/to/}{file}
 \RequirePackage{geometry}
 \RequirePackage{amsmath}  % formula
 \RequirePackage{amsthm}   % proof
@@ -13,9 +14,6 @@
 \RequirePackage{graphicx} % \includegraphics
 \RequirePackage{biblatex} % \autocite{}
 \RequirePackage{hyperref} % \href{http}{text} or \url{http}
-\RequirePackage{algorithm}
-\RequirePackage{algpseudocode}
-\RequirePackage{upquote}  % ` for \verbatim
 
 \geometry{a4paper, left=2.54cm, right=2.54cm, bottom=2.54cm, top=2.54cm}
 \graphicspath{{../../images}}
