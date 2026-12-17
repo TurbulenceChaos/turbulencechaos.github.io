@@ -1,5 +1,7 @@
 \documentclass{blog}
 
+\usepackage{ulem}
+
 \title{Analysis}
 
 \DeclareMathOperator{\LIM}{LIM}
@@ -568,7 +570,7 @@
 \end{proposition}
 
 \begin{proof}
-  Prove no more than one of the statements
+  \textbf{Prove} no more than one of the statements
   $a < b, a = b, a > b$
   is true.
 
@@ -583,7 +585,7 @@
 
   Thus no more than one of the statements is true.
 
-  Prove at least one of the statements is true.
+  \textbf{Prove} at least one of the statements is true.
 
   Induct on $a$.
 
@@ -628,10 +630,130 @@
   This closes the induction.
 \end{proof}
 
+\begin{lemma}[Nat.lt\_iff\_le\_succ]
+  \label{NAT_LT_IFF_LE_SUCC}
+  Let $a, b$ be Nats.
+  $a < b{++}$ if and only if $a \leq b$.
+\end{lemma}
+
+\begin{proof}
+  \textbf{Prove} $a < b{++} \to a \leq b$.
+
+  By Proposition \ref{PROP:NAT_LT_IFF_ADD_POS},
+  $b{++} = a + d$.
+
+  By Lemma \ref{LEM:NAT_UNIQ_SUCC_EQ},
+  $d = c{++}$.
+
+  Then $b{++} = a + (c{++})$.
+
+  By Proposition \ref{LEM:NAT_ADD_SUCC},
+  $b{++} = a + (c{++}) = (a + c){++}$.
+
+  By Axiom \ref{AXIOM:SUCC_NE_SUCC},
+  $b = a + c$.
+
+  By Definition \ref{DEF:NAT_LE_IFF},
+  $a \leq b$.
+
+  \textbf{Prove} $a \leq b \to a < b{++}$.
+
+  By Definition \ref{DEF:NAT_LE_IFF},
+  $b = a + a'$.
+
+  By Proposition \ref{LEM:NAT_ADD_SUCC},
+  $b{++} = (a + a'){++} = a + (a'{++})$.
+
+  By Axiom \ref{AXIOM:NAT_SUCC_NE_ZERO},
+  $a'{++} \neq 0$.
+
+  By Proposition \ref{PROP:NAT_LT_IFF_ADD_POS},
+  $a < b{++}$.
+\end{proof}
+
 \begin{proposition}[strong principle of induction]
-  Let $m_{0}$ be a natural number.
-  Suppose that for each $m \geq m_{0}$, if $P(m')$ is true for all $m_{0} \leq m' < m$,
-  then $P(m)$ is also true. Then $P(m)$ is true for all $m \geq m_{0}$.
+  Let $m_{0}, m$ be Nats and $P(m)$ be a property pertaining to $m$
+  such that
+  $\forall m, m \geq m_{0} \to (\forall m', m_{0} \leq m' < m \to P(m')) \to P(m)$.
+  Then $P(m)$ is true for all $m \geq m_{0}$.
+\end{proposition}
+
+\begin{proof}
+  \sout{
+    Induct on $m$.
+
+    For base case $m = m_{0}$, $P(m_{0})$ is true.
+
+    Suppose inductively that $P(m)$ is true for $m \geq m_{0}$.
+
+    Prove $P(m{++})$ is true.
+
+    Since $P(m')$ is true for all $m_{0} \leq m' < m{++}$,
+    then $P(m{++})$ is true.
+
+    This closes the induction.
+  }
+
+  Let $Q(n)$ be the property that
+  $P(m)$ is true for all $m_{0} \leq m < n$.
+
+  Induct on $n$.
+
+  For base case $n = 0$, prove $Q(0)$ is true such that
+  $P(m)$ is true for all $m_{0} \leq m < 0$.
+
+  By Proposition \ref{PROP:NAT_LT_IFF_ADD_POS},
+  $0 = m + d$.
+
+  By Lemma \ref{LEM:NAT_UNIQ_SUCC_EQ},
+  $d = c{++}$.
+
+  By Proposition \ref{LEM:NAT_ADD_SUCC},
+  $0 = m + (c{++}) = (m + c){++}$.
+
+  By Axiom \ref{AXIOM:NAT_SUCC_NE_ZERO}, $0 \neq (m + c){++}$.
+
+  Contradiction.
+
+  Suppose inductively that $Q(n)$ is true such that
+  $P(m)$ is true for all $m_{0} \leq m < n$.
+
+  Prove $Q(n{++})$ is true such that
+  $P(m)$ is true for all $m_{0} \leq m < n{++}$.
+
+  By Lemma \ref{NAT_LT_IFF_LE_SUCC},
+  $m_{0} \leq m < n{++} \to m_{0} \leq m \leq n$.
+
+  When $m_{0} \leq m < n$,
+  by induction hypothesis,
+  $P(m)$ is true for all $m_{0} \leq m < n$.
+
+  When $m = n$,
+  by implication and induction hypothesis,
+  $P(n)$ is true.
+
+  Thus $Q(n{++})$ is true.
+
+  This closes the induction.
+\end{proof}
+
+\begin{proposition}[Nat.backwards\_induction]
+  Let $n, m$ be Nats and $P(m)$ be a property pertaining to $m$
+  such that $\forall m, P(m{++}) \to P(m)$.
+  Suppose that $P(n)$ is true.
+  Prove that $P(m)$ is true for all $m \leq n$.
+\end{proposition}
+
+\begin{proof}
+  Induct on $n$.
+
+  For base case $n = 0$, prove $P(m)$ is true for all $m \leq 0$.
+\end{proof}
+
+\begin{proposition}[Nat.induction\_from]
+  Let $n, m$ be Nats and $P(m)$ be a property pertaining to $m$
+  such that $\forall m, P(m) \to P(m{++})$.
+  Prove that $P(n) \to \forall m, m \geq n \to P m$.
 \end{proposition}
 
 \subsection{Multiplication}
